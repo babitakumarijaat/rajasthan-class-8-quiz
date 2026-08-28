@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>राजस्थान अध्ययन कक्षा 8 – अध्याय 11 क्विज़</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 0;
+    font-family: "Noto Sans Devanagari", "Mangal", Arial, sans-serif;
+    background: #f4f7fb; color: #1f2937;
+  }
+  .quiz-wrap {
+    max-width: 900px; margin: 20px auto; padding: 16px;
+  }
+  .header {
+    background: linear-gradient(135deg, #7c3aed, #2563eb);
+    color: #fff; padding: 24px; border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.12);
+    text-align: center; margin-bottom: 18px;
+  }
+  .header h1 { margin: 0 0 8px; font-size: 27px; }
+  .header p { margin: 5px 0; opacity: .95; }
+  .info {
+    display: flex; justify-content: space-between; gap: 10px;
+    flex-wrap: wrap; margin: 12px 0;
+  }
+  .badge {
+    background: #fff; padding: 9px 13px; border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.07); font-weight: 700;
+  }
+  .question {
+    background: #fff; padding: 20px; margin: 16px 0;
+    border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,.07);
+    border: 1px solid #e5e7eb;
+  }
+  .q-title { font-size: 18px; font-weight: 800; margin-bottom: 14px; line-height: 1.55; }
+  .option {
+    display: block; margin: 9px 0; padding: 12px 14px;
+    border: 1px solid #dbe1ea; border-radius: 11px;
+    cursor: pointer; transition: .15s; line-height: 1.45;
+  }
+  .option:hover { background: #f3f6ff; border-color: #8b5cf6; }
+  .option input { margin-right: 9px; transform: scale(1.1); }
+  .actions { text-align: center; margin: 22px 0; }
+  button {
+    border: 0; border-radius: 12px; padding: 13px 22px;
+    margin: 5px; font-size: 16px; font-weight: 800; cursor: pointer;
+  }
+  #submitBtn { background: #2563eb; color: #fff; }
+  #resetBtn { background: #e5e7eb; color: #111827; }
+  #result {
+    display: none; background: #fff; border-radius: 18px;
+    padding: 22px; text-align: center; box-shadow: 0 5px 18px rgba(0,0,0,.1);
+    margin: 20px 0;
+  }
+  .score { font-size: 30px; font-weight: 900; margin: 8px 0; }
+  .wrong { background: #fff1f2; border-color: #fecdd3; }
+  .correct { background: #f0fdf4; border-color: #bbf7d0; }
+  .answer-note { margin-top: 7px; font-size: 14px; font-weight: 700; }
+  .footer { text-align: center; color: #6b7280; font-size: 13px; margin: 25px 0; }
+  @media (max-width: 600px) {
+    .quiz-wrap { padding: 9px; margin: 8px auto; }
+    .header h1 { font-size: 22px; }
+    .question { padding: 15px; }
+    .q-title { font-size: 17px; }
+  }
+</style>
+</head>
+<body>
+<div class="quiz-wrap">
+  <div class="header">
+    <h1>राजस्थान अध्ययन कक्षा 8 – अध्याय 11 क्विज़</h1>
+    <p>50 बहुविकल्पीय प्रश्न • प्रत्येक प्रश्न के चार विकल्प A, B, C और D</p>
+  </div>
+
+  <div class="info">
+    <div class="badge">कुल प्रश्न: 50</div>
+    <div class="badge">प्रत्येक प्रश्न: 1 अंक</div>
+    <div class="badge" id="answeredBadge">उत्तर दिए: 0 / 50</div>
+  </div>
+
+  <div id="quiz"></div>
+
+  <div class="actions">
+    <button id="submitBtn" onclick="submitQuiz()">क्विज़ सबमिट करें</button>
+    <button id="resetBtn" onclick="resetQuiz()">फिर से शुरू करें</button>
+  </div>
+
+  <div id="result">
+    <div>आपका परिणाम</div>
+    <div class="score" id="scoreText"></div>
+    <div id="resultMessage"></div>
+  </div>
+
+  <div class="footer">स्रोत: राजस्थान अध्ययन कक्षा 8, अध्याय–11 — राजस्थान की स्मरणीय महिलाएँ</div>
+</div>
+
+<script>
+const questions = [{"q": "पन्ना धाय किसके पुत्रों की धाय थी?", "options": ["महाराणा प्रताप", "महाराणा संग्राम सिंह", "अमर सिंह", "बनवीर"], "answer": 1}, {"q": "बनवीर चित्तौड़ को हथियाना चाहता था, तब पन्ना धाय ने क्या समझा?", "options": ["वह राज्य छोड़ देगा", "वह राजपुत्रों की हत्या का षड्यंत्र रच रहा है", "वह उदयपुर जाएगा", "वह युद्ध बंद करेगा"], "answer": 1}, {"q": "बनवीर ने महाराणा सांगा के किस पुत्र को मौत के घाट उतार दिया?", "options": ["उदयसिंह", "अमर सिंह", "विक्रमादित्य", "कर्णसिंह"], "answer": 2}, {"q": "पन्ना धाय ने किस राजपुत्र की रक्षा करने का निश्चय किया?", "options": ["उदयसिंह", "विक्रमादित्य", "अमर सिंह", "प्रताप"], "answer": 0}, {"q": "पन्ना धाय ने अपने पुत्र चन्दन को किसके कपड़े पहनाए?", "options": ["बनवीर", "उदयसिंह", "विक्रमादित्य", "महाराणा प्रताप"], "answer": 1}, {"q": "पन्ना धाय ने शिशु उदयसिंह को कहाँ छिपाकर महल से बाहर भिजवाया?", "options": ["घोड़े पर", "एक संदूक में", "पत्तों की टोकरी में", "मंदिर में"], "answer": 2}, {"q": "उदयसिंह को सुरक्षित रखने के लिए पत्तों की टोकरी में छिपाकर बाहर भेजने का काम किन लोगों ने किया?", "options": ["कीरत बारी आदि ने", "सैनिकों ने", "व्यापारियों ने", "गाँव के मुखिया ने"], "answer": 0}, {"q": "बनवीर ने चन्दन को किस समझकर तलवार से मार दिया?", "options": ["विक्रमादित्य", "उदयसिंह", "प्रताप", "अमर सिंह"], "answer": 1}, {"q": "पन्ना धाय ने अपने पुत्र से अधिक किसके पुत्र को महत्त्व दिया?", "options": ["अपने पड़ोसी के पुत्र को", "स्वामी के पुत्र को", "गुरु के पुत्र को", "सेनापति के पुत्र को"], "answer": 1}, {"q": "पन्ना धाय का त्याग किसका सर्वोच्च उदाहरण बताया गया है?", "options": ["त्याग, स्वामिभक्ति, धैर्य और अद्वितीय मातृत्व", "केवल युद्ध कौशल", "केवल प्रशासन", "केवल संगीत"], "answer": 0}, {"q": "कर्मावती किसकी पत्नी थीं?", "options": ["महाराणा प्रताप", "महाराणा सांगा", "महाराणा कुम्भा", "महाराणा राजसिंह"], "answer": 1}, {"q": "महाराणा सांगा के बाद चित्तौड़ का प्रशासन किसने संभाला?", "options": ["अजबदे", "कर्मावती", "रमाबाई", "काली बाई"], "answer": 1}, {"q": "कर्मावती ने चित्तौड़ को सुरक्षित रखने के लिए किन क्षेत्रों के शासकों से संपर्क किया?", "options": ["गुजरात से लेकर दिल्ली तक", "केवल मेवाड़ के शासकों से", "केवल मालवा से", "केवल मारवाड़ से"], "answer": 0}, {"q": "कर्मावती के समय चित्तौड़गढ़ में क्या हुआ?", "options": ["बड़ा अकाल", "साका", "नया किला बना", "नया विश्वविद्यालय खुला"], "answer": 1}, {"q": "अजबदे किसकी पत्नी थीं?", "options": ["महाराणा प्रताप", "महाराणा सांगा", "महाराणा कुम्भा", "राजा राजसिंह"], "answer": 0}, {"q": "अजबदे किन गुणों से संपन्न नारी थीं?", "options": ["दूरदर्शिता और अच्छे प्रशासनिक गुणों से", "केवल संगीत से", "केवल चित्रकला से", "केवल व्यापार से"], "answer": 0}, {"q": "युद्ध के वातावरण में अजबदे क्या करती थीं?", "options": ["सबको सावधान करती थीं", "युद्ध छोड़ देती थीं", "राज्य छोड़ देती थीं", "संगीत सिखाती थीं"], "answer": 0}, {"q": "रमाबाई किसकी पुत्री थीं?", "options": ["महाराणा कुम्भा", "महाराणा सांगा", "महाराणा प्रताप", "राजसिंह"], "answer": 0}, {"q": "रमाबाई अपने समय की किस क्षेत्र की प्रसिद्ध महिला थीं?", "options": ["वीणा वादन", "घुड़सवारी", "चित्रकला", "चिकित्सा"], "answer": 0}, {"q": "रमाबाई का विवाह किससे हुआ था?", "options": ["जूनागढ़ के चूड़ासमा राजा से", "जयपुर के राजा से", "जोधपुर के राजा से", "दिल्ली के शासक से"], "answer": 0}, {"q": "रमाबाई बाद में मेवाड़ आकर किस प्रकार के क्षेत्र की अधिकारी हुईं?", "options": ["चाँदी और जस्ते से सम्पन्न खान क्षेत्र की", "कृषि क्षेत्र की", "वन क्षेत्र की", "शिक्षा क्षेत्र की"], "answer": 0}, {"q": "रमाबाई ने जावर में कौन-सा मंदिर बनवाया?", "options": ["रमानाथ मंदिर", "नाथद्वारा मंदिर", "हरमंदिर", "गोवर्धन मंदिर"], "answer": 0}, {"q": "रमाबाई ने रागों पर आधारित किस प्रकार की रचनाएँ कीं?", "options": ["संगीत संबंधी रचनाएँ", "युद्ध संबंधी रचनाएँ", "कृषि संबंधी रचनाएँ", "विज्ञान संबंधी रचनाएँ"], "answer": 0}, {"q": "रमाबाई ने किस रचना में महत्त्वपूर्ण योगदान दिया?", "options": ["गीत गोविन्द", "पद्मावत", "पृथ्वीराज रासो", "रामचरितमानस"], "answer": 0}, {"q": "गवरी बाई किस रूप में जानी जाती हैं?", "options": ["वागड़ की मीरा", "मेवाड़ की रानी", "जयपुर की गायिका", "मारवाड़ की कवयित्री"], "answer": 0}, {"q": "गवरी बाई के कीर्तन किन भाषाओं में मिलते हैं?", "options": ["हिंदी और गुजराती", "हिंदी और मराठी", "राजस्थानी और पंजाबी", "उर्दू और हिंदी"], "answer": 0}, {"q": "गवरी बाई कैसी महिला थीं?", "options": ["विदुषी और धर्म-परायण", "केवल योद्धा", "केवल प्रशासक", "केवल खिलाड़ी"], "answer": 0}, {"q": "सुन्दर कुंवरी किसकी पुत्री थीं?", "options": ["किशनगढ़ नरेश राजसिंह", "महाराणा कुम्भा", "महाराणा सांगा", "महाराणा प्रताप"], "answer": 0}, {"q": "सुन्दर कुंवरी की कितनी रचनाएँ बताई गई हैं?", "options": ["11", "21", "31", "41"], "answer": 0}, {"q": "सुन्दर कुंवरी की अधिकांश रचनाएँ किसके रूप में लिखी गई हैं?", "options": ["राधा-कृष्ण की लीलाओं के रूप में", "युद्ध कथाओं के रूप में", "प्रशासनिक लेखों के रूप में", "यात्रा-वृत्तांत के रूप में"], "answer": 0}, {"q": "अजब कुंवरी किसकी पुत्री थीं?", "options": ["महाराणा राजसिंह", "महाराणा कुम्भा", "महाराणा प्रताप", "महाराणा सांगा"], "answer": 0}, {"q": "अजब कुंवरी के आग्रह पर ब्रज के गोस्वामी आदि राजस्थान में किस मूर्ति को लेकर आए?", "options": ["श्री कृष्ण की मूर्ति", "श्री राम की मूर्ति", "शिव की मूर्ति", "गणेश की मूर्ति"], "answer": 0}, {"q": "सिंहाड़ गाँव में प्रतिष्ठित श्री कृष्ण की मूर्ति आज किस नाम से जानी जाती है?", "options": ["नाथद्वारा", "गोवर्धन", "जावर", "कैलाशपुरी"], "answer": 0}, {"q": "काली बाई किस समुदाय की बालिका थीं?", "options": ["भील समुदाय", "बिश्नोई समुदाय", "राजपूत समुदाय", "मीणा समुदाय"], "answer": 0}, {"q": "काली बाई किस गाँव की थीं?", "options": ["रास्तापाल", "खेजडली", "कटराथल", "कैलाशपुरी"], "answer": 0}, {"q": "काली बाई ने किसे बचाने के लिए अपने जीवन का बलिदान दिया?", "options": ["अपने गुरु को", "अपने भाई को", "अपने पिता को", "एक सैनिक को"], "answer": 0}, {"q": "काली बाई ने सेंगा भाई भील को बचाने के लिए किससे रस्सी काटी?", "options": ["हंसिया (दरांती) से", "तलवार से", "कुल्हाड़ी से", "चाकू से"], "answer": 0}, {"q": "काली बाई का बलिदान किसका प्रतीक बताया गया है?", "options": ["शिक्षा के अधिकार और गुरु के प्रति सर्वोच्च सम्मान का", "केवल खेल भावना का", "केवल पर्यावरण संरक्षण का", "केवल प्रशासन का"], "answer": 0}, {"q": "काली बाई के सम्मान में राजस्थान सरकार की कौन-सी योजना संचालित है?", "options": ["कालीबाई भील मेधावी छात्रा स्कूटी योजना", "रानी जी बावड़ी योजना", "गीत गोविन्द योजना", "खेजडली वृक्ष योजना"], "answer": 0}, {"q": "अमृता देवी किस क्षेत्र की अग्रदूत और प्रहरी के रूप में जानी जाती हैं?", "options": ["पर्यावरण", "खेल", "संगीत", "राजनीति"], "answer": 0}, {"q": "अमृता देवी ने पेड़ों को बचाने के लिए किस गाँव में बलिदान दिया?", "options": ["खेजडली", "रास्तापाल", "कटराथल", "श्रीमाधोपुर"], "answer": 0}, {"q": "अमृता देवी के साथ कितने बिश्नोई समुदाय के लोगों ने पेड़ों से लिपटकर बलिदान दिया?", "options": ["363", "263", "463", "563"], "answer": 0}, {"q": "अमृता देवी के बलिदान की घटना किस आंदोलन की प्रेरणा बनी?", "options": ["चिपको आंदोलन", "स्वदेशी आंदोलन", "किसान आंदोलन", "भू-दान आंदोलन"], "answer": 0}, {"q": "खेजडली शहीद मेले का आयोजन किस तिथि को होता है?", "options": ["भाद्रपद शुक्ल दशमी", "चैत्र शुक्ल दशमी", "आषाढ़ शुक्ल दशमी", "कार्तिक शुक्ल दशमी"], "answer": 0}, {"q": "धाय देवु बाई ने 1824 ई. में कहाँ हरमंदिर बनवाया?", "options": ["जैसलमेर", "जयपुर", "उदयपुर", "बीकानेर"], "answer": 0}, {"q": "राजस्थान में अधिकांश बावड़ियों का निर्माण किसने करवाया?", "options": ["महिलाओं ने", "केवल राजाओं ने", "व्यापारियों ने", "सैनिकों ने"], "answer": 0}, {"q": "रतन शास्त्री ने 1935 में किस संस्थान की स्थापना की?", "options": ["वनस्थली", "खेजडली विद्यालय", "कटराथल विद्यालय", "कैलाशपुरी विद्यालय"], "answer": 0}, {"q": "रतन शास्त्री के संस्थान की शिक्षा पद्धति किस नाम से प्रसिद्ध है?", "options": ["पंचमुखी शिक्षा", "त्रिमुखी शिक्षा", "चतुर्मुखी शिक्षा", "एकमुखी शिक्षा"], "answer": 0}, {"q": "रतन शास्त्री को किस सम्मान से सम्मानित किया गया?", "options": ["पद्म भूषण", "पद्म विभूषण", "अर्जुन पुरस्कार", "खेल रत्न"], "answer": 0}, {"q": "किशोरी देवी ने 25 अप्रैल 1934 को किस गाँव में विशाल महिला सम्मेलन की अध्यक्षता की?", "options": ["कटराथल", "खेजडली", "रास्तापाल", "देबारी"], "answer": 0}];
+
+function renderQuiz() {
+  const quiz = document.getElementById("quiz");
+  quiz.innerHTML = "";
+  questions.forEach((item, i) => {
+    const box = document.createElement("div");
+    box.className = "question";
+    box.id = "question-" + i;
+
+    let options = "";
+    item.options.forEach((opt, j) => {
+      options += `
+        <label class="option">
+          <input type="radio" name="q${i}" value="${j}" onchange="updateAnswered()">
+          <strong>${["A","B","C","D"][j]}.</strong> ${escapeHtml(opt)}
+        </label>`;
+    });
+
+    box.innerHTML = `
+      <div class="q-title">${i+1}. ${escapeHtml(item.q)}</div>
+      ${options}
+      <div class="answer-note" id="note-${i}"></div>
+    `;
+    quiz.appendChild(box);
+  });
+}
+
+function escapeHtml(text) {
+  const div = document.createElement("div");
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+function updateAnswered() {
+  let count = 0;
+  questions.forEach((_, i) => {
+    if (document.querySelector('input[name="q' + i + '"]:checked')) count++;
+  });
+  document.getElementById("answeredBadge").textContent = "उत्तर दिए: " + count + " / 50";
+}
+
+function submitQuiz() {
+  let score = 0;
+  let unanswered = 0;
+
+  questions.forEach((item, i) => {
+    const selected = document.querySelector('input[name="q' + i + '"]:checked');
+    const box = document.getElementById("question-" + i);
+    const note = document.getElementById("note-" + i);
+
+    box.classList.remove("correct", "wrong");
+
+    if (!selected) {
+      unanswered++;
+      box.classList.add("wrong");
+      note.textContent = "इस प्रश्न का उत्तर नहीं दिया गया।";
+      note.style.color = "#be123c";
+      return;
+    }
+
+    const selectedIndex = Number(selected.value);
+    if (selectedIndex === item.answer) {
+      score++;
+      box.classList.add("correct");
+      note.textContent = "✓ सही उत्तर";
+      note.style.color = "#15803d";
+    } else {
+      box.classList.add("wrong");
+      note.textContent = "✗ गलत। सही उत्तर: " + ["A","B","C","D"][item.answer] + ". " + item.options[item.answer];
+      note.style.color = "#be123c";
+    }
+  });
+
+  const percent = Math.round((score / questions.length) * 100);
+  document.getElementById("scoreText").textContent =
+    score + " / 50 अंक (" + percent + "%)";
+
+  let msg = "";
+  if (percent >= 80) msg = "बहुत बढ़िया! आपका प्रदर्शन शानदार है।";
+  else if (percent >= 60) msg = "अच्छा प्रयास! थोड़ी और तैयारी से और बेहतर कर सकते हैं।";
+  else msg = "अच्छा प्रयास! अध्याय को दोबारा पढ़कर फिर से क्विज़ दें।";
+
+  if (unanswered > 0) msg += " बिना उत्तर वाले प्रश्न: " + unanswered + ".";
+  document.getElementById("resultMessage").textContent = msg;
+
+  const result = document.getElementById("result");
+  result.style.display = "block";
+  result.scrollIntoView({behavior: "smooth", block: "start"});
+}
+
+function resetQuiz() {
+  questions.forEach((_, i) => {
+    document.querySelectorAll('input[name="q' + i + '"]').forEach(r => r.checked = false);
+    const box = document.getElementById("question-" + i);
+    box.classList.remove("correct", "wrong");
+    document.getElementById("note-" + i).textContent = "";
+  });
+  document.getElementById("result").style.display = "none";
+  updateAnswered();
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+renderQuiz();
+</script>
+</body>
+</html>
